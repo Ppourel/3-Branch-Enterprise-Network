@@ -1,0 +1,48 @@
+Port Security
+
+Purpose
+
+Port Security was implemented on access ports to restrict unauthorized devices from connecting to the network.
+
+Configuration
+
+Example:
+
+interface fa0/8
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+Security Policy
+
+- Maximum MAC addresses: 1
+- MAC learning: Sticky
+- Violation mode: Shutdown
+
+Verification
+
+show port-security
+show port-security interface fa0/8
+
+Switch>en
+Switch#show port-security interface fa0/8
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0000.0C4C.60EB:30
+Security Violation Count   : 0
+
+Testing
+
+A second PC with a different MAC address was connected to a secured port.
+
+The switch detected the MAC address violation and placed the port into a shutdown/err-disabled state.

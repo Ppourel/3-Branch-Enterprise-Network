@@ -1,0 +1,31 @@
+DHCP Configuration
+
+DHCP Server
+
+IP Address: 192.168.50.10
+Network: 192.168.50.0/24
+
+DHCP Pools
+
+| Pool | Network          | Gateway       |
+|------|------------------|---------------|
+| HR   | 192.168.110.0/24 | 192.168.110.1 |
+| IT   | 192.168.120.0/24 | 192.168.120.1 |
+| SALES| 192.168.130.0/24 | 192.168.130.1 |
+
+## DHCP Relay
+
+Because the DHCP server is located in a different network, DHCP relay was configured on the router interfaces.
+
+Example:
+
+ip helper-address 192.168.50.10
+
+Testing
+
+Client devices were configured for DHCP and verified that they received:
+
+- IP address- 192.168.110.21
+- Subnet mask- 255.255.255.0
+- Default gateway- 192.168.110.0
+- DNS server- 8.8.8.8

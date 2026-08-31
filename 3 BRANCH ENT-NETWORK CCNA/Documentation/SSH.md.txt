@@ -1,0 +1,25 @@
+SSH Remote 
+
+Purpose
+
+SSH was configured to provide secure remote management of routers.
+
+Configuration
+
+ip domain-name Main.local
+
+username admin privilege 15 secret 
+
+crypto key generate rsa general-keys modulus 2048
+
+line vty 0 15
+login local
+transport input ssh
+
+Verification
+
+SSH connectivity was tested from an authorized PC.
+
+
+
+ssh -l admin 10.0.12.2

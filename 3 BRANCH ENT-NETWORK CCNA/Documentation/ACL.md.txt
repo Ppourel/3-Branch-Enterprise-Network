@@ -1,0 +1,26 @@
+Access Control Lists
+
+Purpose
+
+ACLs were implemented to control communication between different departments.
+
+Security Policy
+
+| Source | Destination | Action |
+|--------|-------------|--------|
+| HR     | IT          | Deny   |
+| IT     | HR          | Deny   |
+
+## Configuration
+
+Example:
+
+ip access-list extended BLOCK-HR-to-IT
+ deny ip 192.168.110.0 0.0.0.255 192.168.120.0 0.0.0.255
+ permit ip any any
+
+Verification
+
+show access-lists
+
+Connectivity was tested using ping and other appropriate traffic tests.

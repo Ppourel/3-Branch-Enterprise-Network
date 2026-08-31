@@ -1,0 +1,31 @@
+Guest Wireless Network
+
+Purpose
+
+A separate wireless network was created for guest devices.
+
+Configuration
+
+SSID:OFFICE-GUEST
+
+Security:WPA2-PSK
+
+Encryption: AES
+
+Guest Network:192.168.40.0/24
+
+Guest Devices
+
+The following devices were tested:
+
+- Smartphone
+- Tablet
+- Laptop
+
+Testing
+
+Guest devices successfully connected to the wireless network and received IP addresses through DHCP.
+
+Security Design
+
+Guest devices are placed in a separate network from the corporate departments.

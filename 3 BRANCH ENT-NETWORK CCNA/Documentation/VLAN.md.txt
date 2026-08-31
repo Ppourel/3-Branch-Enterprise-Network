@@ -1,0 +1,28 @@
+# VLAN Configuration
+
+
+
+VLANs were used to logically separate different departments and network services.
+
+VLANs
+
+| VLAN | Name  | Network         |
+|------|-------|-----------------|
+| 10   | HR    | 192.168.10.0/24 |
+| 20   | IT    | 192.168.20.0/24 |
+| 30   | SALES | 192.168.30.0/24 |
+| 40   | GUEST | 192.168.40.0/24 |
+| 50   | SERVER| 192.168.50.0/24 |
+
+ Configuration
+
+Example:
+
+vlan 10
+name HR
+
+vlan 20
+name IT
+
+vlan 30
+name SALES

@@ -1,0 +1,125 @@
+Building configuration...
+
+Current configuration : 2187 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R3
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username H3 privilege 15 secret 5 $1$mERr$3HhIgMGBA/9qNmgzccuxv0
+username R3 privilege 15 secret 5 $1$mERr$3HhIgMGBA/9qNmgzccuxv0
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524O89B-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip domain-name Main.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.0.13.3 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 192.168.210.1 255.255.255.0
+ ip helper-address 192.168.50.10
+ ip access-group BLOCK-HR-to-IT in
+!
+interface GigabitEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 192.168.220.1 255.255.255.0
+ ip helper-address 192.168.50.10
+ ip access-group BLOCK-IT-to-HR in
+!
+interface GigabitEthernet0/1.30
+ encapsulation dot1Q 30
+ ip address 192.168.230.1 255.255.255.0
+ ip helper-address 192.168.50.10
+!
+interface GigabitEthernet0/2
+ ip address 10.0.23.3 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 10.0.12.0 255.255.255.0 10.0.13.1 
+ip route 10.0.12.0 255.255.255.0 10.0.23.2 
+ip route 192.168.10.0 255.255.255.0 10.0.13.1 
+ip route 192.168.20.0 255.255.255.0 10.0.13.1 
+ip route 192.168.30.0 255.255.255.0 10.0.13.1 
+ip route 192.168.110.0 255.255.255.0 10.0.23.2 
+ip route 192.168.120.0 255.255.255.0 10.0.23.2 
+ip route 192.168.130.0 255.255.255.0 10.0.23.2 
+ip route 192.168.110.0 255.255.255.0 10.0.13.1 
+ip route 192.168.120.0 255.255.255.0 10.0.13.1 
+ip route 192.168.130.0 255.255.255.0 10.0.13.1 
+ip route 192.168.50.0 255.255.255.0 10.0.13.1 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended BLOCK-HR-to-IT
+ deny ip 192.168.210.0 0.0.0.255 192.168.220.0 0.0.0.255
+ permit ip any any
+ip access-list extended BLOCK-IT-to-HR
+ deny ip 192.168.220.0 0.0.0.255 192.168.210.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+!
+!
+end
